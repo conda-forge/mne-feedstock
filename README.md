@@ -3,7 +3,7 @@ About mne-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/mne-feedstock/blob/main/LICENSE.txt)
 
-Home: http://mne.tools/
+Home: https://mne.tools/
 
 Package license: BSD-3-Clause
 
@@ -11,7 +11,7 @@ Summary: MNE-Python is a software for MEG and EEG data analysis.
 
 Development: https://github.com/mne-tools/mne-python
 
-Documentation: http://mne.tools/
+Documentation: https://mne.tools/
 
 The main package for MNE-Python is named `mne` in conda-forge and should
 be suitable for most users. The conda recipe produces the following:
@@ -133,6 +133,7 @@ mamba repoquery depends mne --channel conda-forge
 </details>
 
 
+
 About conda-forge
 =================
 
@@ -147,9 +148,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.
@@ -199,7 +198,6 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
-* [@christianbrodbeck](https://github.com/christianbrodbeck/)
-* [@hoechenberger](https://github.com/hoechenberger/)
+* [@drammock](https://github.com/drammock/)
 * [@larsoner](https://github.com/larsoner/)
 
