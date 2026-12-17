@@ -15,14 +15,21 @@ source:
   url: https://pypi.org/packages/source/m/mne/mne-${{ version }}.tar.gz
   sha256: ${{ sha256 }}
 
+build:
+  # Used by mne-base; mne overrides it. Must not depend on build_variant, or identical
+  # mne-base packages get built per variant. 201 outranks the old per-variant 1.13.2
+  # builds; reset to 0 on the next version
+  number: 201
+
 outputs:
   - package:
       name: mne-base
     build:
-      # Must not depend on build_variant, or identical packages get built per variant.
-      # 201 outranks the old per-variant 1.13.2 builds; reset to 0 on the next version
-      number: 201
       noarch: python
+      # build_variant leaks in via build_number in the context section
+      variant:
+        ignore_keys:
+          - build_variant
       script: python -m pip install --no-deps . -vv
       python:
         entry_points:
