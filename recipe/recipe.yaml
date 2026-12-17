@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
-# Adapted from https://github.com/conda-forge/vtk-feedstock/blob/main/recipe/meta.yaml
 context:
   version: "1.13.2"
   sha256: 729829e35010a7273cce8608d61d930c973fbead6edc1a70316c01e3a5551521
@@ -16,13 +15,13 @@ source:
   url: https://pypi.org/packages/source/m/mne/mne-${{ version }}.tar.gz
   sha256: ${{ sha256 }}
 
-build:
-  number: ${{ build_number }}
-
 outputs:
   - package:
       name: mne-base
     build:
+      # Must not depend on build_variant, or identical packages get built per variant.
+      # 201 outranks the old per-variant 1.13.2 builds; reset to 0 on the next version
+      number: 201
       noarch: python
       script: python -m pip install --no-deps . -vv
       python:
@@ -30,15 +29,10 @@ outputs:
           - mne = mne.commands.utils:main
 
     requirements:
-      build:
-        - if: build_platform != target_platform
-          then:
-            - python
-            - cross-python_${{ target_platform }}
       host:
         - python ${{ python_min }}.*
         - pip
-        - hatchling
+        - hatchling >=1.27
         - hatch-vcs
       run:
         - python >=${{ python_min }}
@@ -66,6 +60,7 @@ outputs:
   - package:
       name: mne
     build:
+      number: ${{ build_number }}
       noarch: python
       # not `if osx`: inside a build string template the platform predicates are
       # stuck on the machine running the render, so they ignore --build-platform
@@ -122,7 +117,6 @@ outputs:
         - qdarkstyle >=3.2.2
         - qtpy
         - scikit-learn >=1.5
-        - sip
         - snirf
         - statsmodels >=0.6
         - threadpoolctl
@@ -154,12 +148,12 @@ outputs:
             - pip
             # Try to speed up the solver
             - if: build_variant == "pyqt6"
-              then: pyqt6 =6.11.0
-              else: pyside6 =6.11.0
-            - qt6-main =6.11.0
+              then: pyqt6 =6.12.0
+              else: pyside6 =6.12.0
+            - qt6-main =6.12.0
 
 about:
-  homepage: http://mne.tools
+  homepage: https://mne.tools
   license: BSD-3-Clause
   license_file: LICENSE.txt
   summary: MNE-Python is a software for MEG and EEG data analysis.
@@ -169,7 +163,7 @@ about:
 
     - `mne`: should be installed for full functionality including 3D visualization.
     - `mne-base`: only pulls dependencies for basic functionality and 2D visualization.
-  documentation: http://mne.tools
+  documentation: https://mne.tools
   repository: https://github.com/mne-tools/mne-python
 
 extra:
